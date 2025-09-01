@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  fraud-detection-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./police_alerts.db:/app/police_alerts.db
+    environment:
+      - PYTHONPATH=/app
+    command: python src/api.py
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  dashboard:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./police_alerts.db:/app/police_alerts.db
+    environment:
+      - PYTHONPATH=/app
+    command: streamlit run src/dashboard.py --server.port=8501 --server.address=0.0.0.0
+    depends_on:
+      - fraud-detection-api
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  default:
+    driver: bridge

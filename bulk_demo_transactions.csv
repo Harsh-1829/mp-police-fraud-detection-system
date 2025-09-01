@@ -1,0 +1,11 @@
+transaction_id,expected_risk_level,notes
+TXN_CUST_0001_018,HIGH,Suspicious merchant activity
+TXN_CUST_0001_021,HIGH,Unusual transaction pattern
+TXN_CUST_0001_024,CRITICAL,Large amount with risk indicators
+TXN_CUST_0001_020,MEDIUM,Moderate risk factors
+TXN_CUST_0001_011,MEDIUM,Standard verification needed
+TXN_CUST_0001_015,MEDIUM,Regular monitoring required
+TXN_CUST_0001_009,LOW,Normal transaction profile
+TXN_CUST_0001_004,LOW,Standard customer behavior
+TXN_CUST_0001_000,LOW,Baseline transaction
+TXN_CUST_0001_013,LOW,Regular customer activity
