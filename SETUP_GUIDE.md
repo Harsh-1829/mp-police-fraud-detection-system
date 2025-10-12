@@ -50,8 +50,8 @@ python api.py
 
 ### 4. Access the System
 
-1. **Police Dashboard**: Open your browser and go to `http://localhost:8501`
-2. **Bank API**: Available at `http://localhost:8001`
+1. **Police Dashboard**: Running at local host
+2. **Bank API**: Running at another local host  
 
 ## How to Use the Police Dashboard
 
